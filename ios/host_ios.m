@@ -17,7 +17,7 @@ static CFTimeInterval s_ios_launch_ts = 0;
     if (orig && swiz) method_exchangeImplementations(orig, swiz);
 }
 - (BOOL)ffny_becomeFirstResponder {
-    if (CACurrentMediaTime() - s_ios_launch_ts < 3.0) {
+    if (CACurrentMediaTime() - s_ios_launch_ts < 30.0) {
         return NO;
     }
     return [self ffny_becomeFirstResponder];
