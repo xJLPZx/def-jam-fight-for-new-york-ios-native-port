@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 import os, sys, shutil
 
-repo = os.path.abspath(sys.argv)
-deps = os.path.abspath(sys.argv) if len(sys.argv) > 2 else os.path.expanduser("~/XboxRecompProject/deps-ios")
+repo = os.path.abspath(sys.argv[1])
+deps = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.expanduser("~/XboxRecompProject/deps-ios")
+
 port_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 shutil.copy2(os.path.join(port_root, "ios/host_ios.m"), os.path.join(repo, "src/host_ios.m"))
